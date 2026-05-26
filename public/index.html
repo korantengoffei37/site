@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cineverse</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">Cineverse</div>
+      <nav class="nav-links">
+        <a href="#browse">Browse</a>
+        <a href="#watch">Watch</a>
+        <a href="/admin">Admin</a>
+      </nav>
+      <button class="button button-small" id="refreshMovies">Refresh</button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Responsive movie streaming app</h1>
+        <p>Browse, play, and download movies from your own server with quality selection and admin upload access.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="button" id="openBrowse">Browse Movies</button>
+      </div>
+    </section>
+
+    <section id="browse" class="movies-section">
+      <div class="section-header">
+        <h2>Latest movies</h2>
+        <input id="searchInput" type="search" placeholder="Search title, genre, year..." />
+      </div>
+      <div id="movieGrid" class="movie-grid"></div>
+    </section>
+
+    <div id="videoOverlay" class="overlay hidden">
+      <div class="overlay-panel">
+        <button class="close-button" id="closeOverlay">×</button>
+        <div class="movie-detail">
+          <div class="detail-meta">
+            <h2 id="detailTitle"></h2>
+            <p id="detailDescription"></p>
+            <p class="movie-tags"><span id="detailGenre"></span> · <span id="detailYear"></span> · <span id="detailLanguage"></span></p>
+            <div class="quality-row">
+              <label for="qualitySelect">Quality:</label>
+              <select id="qualitySelect"></select>
+            </div>
+            <div class="player-actions">
+              <button class="button" id="playButton">Play</button>
+              <a id="downloadLink" class="button button-secondary" download>Download</a>
+            </div>
+          </div>
+          <div class="detail-player">
+            <video id="moviePlayer" controls preload="metadata"></video>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>Built as a full-stack movie website demo with streaming, admin upload, and download features.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

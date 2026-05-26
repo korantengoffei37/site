@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | Cineverse</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell admin-shell">
+    <header class="topbar">
+      <div class="brand">Cineverse Admin</div>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+      </nav>
+      <button class="button button-small" id="logoutButton">Logout</button>
+    </header>
+
+    <section class="admin-panel">
+      <div id="loginBox" class="card admin-card">
+        <h2>Admin Login</h2>
+        <p>Use <strong>korantengoffei37@gmail.com</strong> and your password to access the upload dashboard.</p>
+        <form id="loginForm">
+          <label>Email</label>
+          <input type="email" id="adminEmail" placeholder="Email" required />
+          <label>Password</label>
+          <input type="password" id="adminPassword" placeholder="Password" required />
+          <button class="button" type="submit">Login</button>
+          <p class="form-note">Default password is <strong>Admin@123</strong>.</p>
+          <div id="adminError" class="error-text hidden"></div>
+        </form>
+      </div>
+
+      <div id="uploadBox" class="card admin-card hidden">
+        <h2>Add New Movie</h2>
+        <form id="movieForm" class="upload-form">
+          <label>Title</label>
+          <input type="text" id="title" required />
+          <label>Description</label>
+          <textarea id="description" rows="4" required></textarea>
+          <label>Year</label>
+          <input type="number" id="year" min="1900" max="2100" required />
+          <label>Genre</label>
+          <input type="text" id="genre" placeholder="Action, Drama, Comedy" />
+          <label>Language</label>
+          <input type="text" id="language" placeholder="English" />
+          <label>Poster Image</label>
+          <input type="file" id="poster" accept="image/*" required />
+          <label>360p Video</label>
+          <input type="file" id="video360" accept="video/*" />
+          <label>480p Video</label>
+          <input type="file" id="video480" accept="video/*" />
+          <label>720p Video</label>
+          <input type="file" id="video720" accept="video/*" />
+          <label>1080p Video</label>
+          <input type="file" id="video1080" accept="video/*" />
+          <button class="button" type="submit">Upload Movie</button>
+          <div id="uploadSuccess" class="success-text hidden">Movie uploaded successfully.</div>
+          <div id="uploadError" class="error-text hidden"></div>
+        </form>
+      </div>
+
+      <div id="movieListBox" class="card admin-card hidden">
+        <h2>Uploaded Movies</h2>
+        <div id="movieList" class="admin-movie-list"></div>
+      </div>
+    </section>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
